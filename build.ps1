@@ -1,10 +1,12 @@
 # pico-sdk (VS Code 拡張が ~/.pico-sdk に入れたもの) を使ってビルドするスクリプト
 # 使い方:
-#   pwsh -ExecutionPolicy Bypass -File ./firmware-c/build.ps1
-#   pwsh -ExecutionPolicy Bypass -File ./firmware-c/build.ps1 -Clean
+#   pwsh -ExecutionPolicy Bypass -File ./build.ps1
+#   pwsh -ExecutionPolicy Bypass -File ./build.ps1 -Clean
+#   pwsh -ExecutionPolicy Bypass -File ./build.ps1 -Flash   # ビルドして USB 経由で書き込む
 
 param(
-    [switch]$Clean
+    [switch]$Clean,
+    [switch]$Flash
 )
 
 $ErrorActionPreference = "Stop"
@@ -62,6 +64,17 @@ if (Test-Path $Bin) {
     $binSize = (Get-Item $Bin).Length
     Write-Host ""
     Write-Host ("フラッシュ使用量: {0:N0} バイト ({1:N1} KiB / 4 MiB)" -f $binSize, ($binSize / 1KB)) -ForegroundColor Green
-    Write-Host "書き込み: BOOTSEL を押しながら接続し、RP2350 ドライブに次をコピー" -ForegroundColor Green
-    Write-Host "  $Uf2"
+    if (-not $Flash) {
+        Write-Host "書き込み: -Flash を付けて実行するか、BOOTSEL を押しながら接続し、RP2350 ドライブに次をコピー" -ForegroundColor Green
+        Write-Host "  $Uf2"
+    }
+}
+
+if ($Flash) {
+    # -f: 動作中のファームを USB 経由で BOOTSEL へ再起動 / -v: 照合 / -x: 書き込み後に起動
+    & (Join-Path $PicotoolCMake "picotool.exe") load -f -v -x $Uf2
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "書き込みに失敗しました。USB 接続を確認し、ファームが応答しない場合は BOOTSEL を押しながら接続してください。" -ForegroundColor Red
+        exit $LASTEXITCODE
+    }
 }
