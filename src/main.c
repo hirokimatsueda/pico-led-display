@@ -15,7 +15,7 @@
 #include "pico/stdlib.h"
 
 #define FPS 50
-#define INITIAL_GAME_INDEX 4
+#define INITIAL_GAME_INDEX 5
 
 /* 実行可能なゲームのレジストリ。ゲームを追加したらここに並べる */
 static const game_t *const GAME_LIST[] = {
