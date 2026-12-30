@@ -75,6 +75,14 @@ SDK・ツールチェーン・Ninja・picotool は `~/.pico-sdk` 配下から自
 
 ### 書き込み
 
+書き込み済みの Pico が USB でつながっていれば、BOOTSEL ボタンも抜き差しも不要です。
+
+```sh
+pwsh -ExecutionPolicy Bypass -File ./build.ps1 -Flash
+```
+
+初回や、ファームが USB に応答しない場合は手動で書き込みます。
+
 1. BOOTSEL ボタンを押しながら Pico 2 WH を PC に接続
 2. マウントされた RP2350 ドライブに `build/pico_led_display.uf2` をコピー
 
