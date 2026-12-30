@@ -11,7 +11,11 @@
 #define PWM_WRAP 1023       /* 10bit 出力。キャリアは 150MHz / 1024 = 約 146kHz */
 #define PWM_MID 512         /* 無音時のデューティ (中点) */
 #define OUTPUT_MAX 511      /* 中点からの最大振れ幅 */
-#define AUDIO_BUF_SAMPLES 256
+/*
+ * バッファ 1 面のサンプル数 (CTRL_BLOCK の倍数)。発音の遅れは 1〜2 面ぶんの間で揺れるので、
+ * 小さいほど音が早く正確に出る。64 なら 1 面 約 2.9ms で、ミックスは最大 0.1ms 程度。
+ */
+#define AUDIO_BUF_SAMPLES 64
 
 /*
  * 1 ボイスあたりの出力スケール。振幅 255 の 1 音がほぼフルスケールに届くよう
