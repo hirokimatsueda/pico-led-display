@@ -29,6 +29,7 @@ add_executable(pico_led_display
     src/game/block_breaker.c
     src/game/bomb_defuse.c
     src/game/jump_runner.c
+    src/game/rhythm_lanes.c
 )
 
 target_include_directories(pico_led_display PRIVATE src)
